@@ -1,4 +1,4 @@
-# VoiceBridge
+# Mosaic Voice
 
 A free, non-commercial picture communication (AAC) app for children and adults
 who cannot speak, built for families in the UAE. Version 1 speaks **English,
@@ -74,7 +74,7 @@ npx expo start
 ```
 
 Scan the QR code with the **Expo Go** app (Android or iPhone). Every native
-module VoiceBridge uses is included in Expo Go.
+module Mosaic Voice uses is included in Expo Go.
 
 Checks:
 
@@ -93,7 +93,7 @@ pictograms, go to the repo on GitHub and open **Actions → Fetch ARASAAC symbol
 
 ARASAAC pictograms are by Sergio Palao, from [ARASAAC](https://arasaac.org),
 owned by the Government of Aragón, and licensed **CC BY-NC-SA 4.0**. That
-licence is why VoiceBridge must stay free and non-commercial. The app's
+licence is why Mosaic Voice must stay free and non-commercial. The app's
 settings screen shows the credit.
 
 ## AI backend
@@ -109,7 +109,7 @@ npm install
 npx wrangler login
 npx wrangler secret put ANTHROPIC_API_KEY   # from console.anthropic.com
 npx wrangler secret put APP_KEY             # any long random string
-npx wrangler deploy                         # prints https://voicebridge-ai.<you>.workers.dev
+npx wrangler deploy                         # prints https://mosaicvoice-ai.<you>.workers.dev
 npm test
 ```
 
@@ -144,7 +144,7 @@ install it. Share the link with pilot families and therapists.
 - Real app icon and splash screen (currently Expo defaults)
 - Test the Arabic and Hindi voices on 3 common phones
 - Legal check of privacy obligations (UAE PDPL, India DPDP, GDPR, COPPA)
-- Replace the `org.voicebridge.app` package id with one on a domain you own
+- The app id `org.mosaicvoice.app` is permanent once the app is in a store
 
 ## Licence
 

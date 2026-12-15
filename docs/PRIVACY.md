@@ -1,6 +1,6 @@
-# Privacy in VoiceBridge v1
+# Privacy in Mosaic Voice v1
 
-Most people who use VoiceBridge are children with disabilities. The app is
+Most people who use Mosaic Voice are children with disabilities. The app is
 designed so that, by default, **nothing about them ever leaves the phone**.
 
 ## Stored only on the phone

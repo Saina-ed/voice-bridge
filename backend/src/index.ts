@@ -1,5 +1,5 @@
 /**
- * VoiceBridge AI backend (Cloudflare Worker).
+ * Mosaic Voice AI backend (Cloudflare Worker).
  *
  * The app never holds an AI key; it calls these three endpoints, which hold
  * the Anthropic key as a Worker secret. Requests are processed in memory and
@@ -16,7 +16,7 @@ import { LABEL_PHOTO_SYSTEM, SMOOTH_SYSTEM, TRANSLATE_SYSTEM } from './prompts';
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
-  /** Shared key the app sends in x-voicebridge-key. Not a real secret (it ships in the app), just a speed bump. */
+  /** Shared key the app sends in x-mosaicvoice-key. Not a real secret (it ships in the app), just a speed bump. */
   APP_KEY?: string;
   /** Defaults to claude-opus-5-5. */
   CLAUDE_MODEL?: string;
@@ -174,7 +174,7 @@ export async function handle(request: Request, env: Env): Promise<Response> {
   const route = ROUTES[url.pathname];
   if (!route) return json({ error: 'not_found' }, 404);
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-  if (env.APP_KEY && request.headers.get('x-voicebridge-key') !== env.APP_KEY) {
+  if (env.APP_KEY && request.headers.get('x-mosaicvoice-key') !== env.APP_KEY) {
     return json({ error: 'unauthorized' }, 401);
   }
   const length = Number(request.headers.get('content-length') ?? '0');

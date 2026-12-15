@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "VoiceBridge",
-    "slug": "voicebridge",
+    "name": "Mosaic Voice",
+    "slug": "mosaicvoice",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "org.voicebridge.app",
+      "bundleIdentifier": "org.mosaicvoice.app",
       "infoPlist": {
         "NSCameraUsageDescription": "Take photos of family, toys and places to make your own buttons.",
         "NSPhotoLibraryUsageDescription": "Choose photos of family, toys and places to make your own buttons."
@@ -22,7 +22,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "org.voicebridge.app",
+      "package": "org.mosaicvoice.app",
       "permissions": [
         "android.permission.CAMERA"
       ],
@@ -39,6 +39,7 @@
       "expo-router",
       "expo-sqlite"
     ],
-    "scheme": "voicebridge"
+    "scheme": "mosaicvoice",
+    "owner": "Saina_A"
   }
 }

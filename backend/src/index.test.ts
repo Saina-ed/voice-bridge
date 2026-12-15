@@ -35,7 +35,7 @@ function mockClaude(payload: unknown) {
 const req = (path: string, body: unknown, key = 'app-key') =>
   new Request(`https://ai.example${path}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-voicebridge-key': key },
+    headers: { 'content-type': 'application/json', 'x-mosaicvoice-key': key },
     body: JSON.stringify(body),
   });
 
@@ -51,7 +51,7 @@ const word = (text: string, extra: Record<string, unknown> = {}) => ({
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe('VoiceBridge AI backend', () => {
+describe('Mosaic Voice AI backend', () => {
   it('rejects calls without the app key', async () => {
     const res = await handle(req('/v1/smooth', {}, 'wrong'), env);
     expect(res.status).toBe(401);

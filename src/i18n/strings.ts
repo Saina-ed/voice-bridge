@@ -45,7 +45,7 @@ const en = {
   ai: 'AI helper',
   aiEnable: 'Allow AI suggestions',
   aiConsent:
-    'When on, a photo or the words you type are sent to the VoiceBridge AI service only when you tap an AI button, to suggest labels, translations or a smoother sentence. Nothing is stored there. AI only suggests: a person always confirms, and it never speaks on its own.',
+    'When on, a photo or the words you type are sent to the Mosaic Voice AI service only when you tap an AI button, to suggest labels, translations or a smoother sentence. Nothing is stored there. AI only suggests: a person always confirms, and it never speaks on its own.',
   aiNotConfigured: 'The AI service address is not set in this build.',
   changePin: 'Change PIN',
   close: 'Close settings',
@@ -131,7 +131,7 @@ const ar: Strings = {
   ai: 'المساعد الذكي',
   aiEnable: 'السماح باقتراحات الذكاء الاصطناعي',
   aiConsent:
-    'عند التفعيل تُرسل الصورة أو الكلمات التي تكتبها إلى خدمة VoiceBridge للذكاء الاصطناعي فقط عندما تلمس زر الذكاء الاصطناعي، لاقتراح كلمات أو ترجمات أو جملة أوضح. لا يُحفظ شيء هناك. الذكاء الاصطناعي يقترح فقط: شخص يؤكد دائمًا، ولا يتكلم من تلقاء نفسه.',
+    'عند التفعيل تُرسل الصورة أو الكلمات التي تكتبها إلى خدمة Mosaic Voice للذكاء الاصطناعي فقط عندما تلمس زر الذكاء الاصطناعي، لاقتراح كلمات أو ترجمات أو جملة أوضح. لا يُحفظ شيء هناك. الذكاء الاصطناعي يقترح فقط: شخص يؤكد دائمًا، ولا يتكلم من تلقاء نفسه.',
   aiNotConfigured: 'عنوان خدمة الذكاء الاصطناعي غير مضبوط في هذه النسخة.',
   changePin: 'تغيير الرمز',
   close: 'إغلاق الإعدادات',
@@ -215,7 +215,7 @@ const hi: Strings = {
   ai: 'AI सहायक',
   aiEnable: 'AI सुझावों की अनुमति दें',
   aiConsent:
-    'चालू होने पर, फ़ोटो या आपके लिखे शब्द VoiceBridge AI सेवा को सिर्फ़ तब भेजे जाते हैं जब आप AI बटन छूते हैं, ताकि शब्द, अनुवाद या बेहतर वाक्य सुझाए जा सकें। वहाँ कुछ भी सहेजा नहीं जाता। AI सिर्फ़ सुझाव देता है: हमेशा एक व्यक्ति पुष्टि करता है, और यह खुद कभी नहीं बोलता।',
+    'चालू होने पर, फ़ोटो या आपके लिखे शब्द Mosaic Voice AI सेवा को सिर्फ़ तब भेजे जाते हैं जब आप AI बटन छूते हैं, ताकि शब्द, अनुवाद या बेहतर वाक्य सुझाए जा सकें। वहाँ कुछ भी सहेजा नहीं जाता। AI सिर्फ़ सुझाव देता है: हमेशा एक व्यक्ति पुष्टि करता है, और यह खुद कभी नहीं बोलता।',
   aiNotConfigured: 'इस बिल्ड में AI सेवा का पता सेट नहीं है।',
   changePin: 'PIN बदलें',
   close: 'सेटिंग्स बंद करें',

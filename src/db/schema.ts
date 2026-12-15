@@ -1,7 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { FOLDER_LINKS, STARTER_BOARDS, STARTER_CONCEPTS } from '../data/vocabulary';
 
-export const DATABASE_NAME = 'voicebridge.db';
+export const DATABASE_NAME = 'mosaicvoice.db';
 
 /**
  * All data lives in this one on-device SQLite file. Nothing here is ever sent

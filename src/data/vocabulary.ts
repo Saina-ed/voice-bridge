@@ -244,16 +244,16 @@ export const STARTER_BOARDS: StarterBoard[] = [
 /**
  * English search words for ARASAAC symbols, used by scripts/fetch-symbols.mjs.
  * Only listed where the concept id is not already a good search word.
- * A number pins an exact ARASAAC pictogram id once a therapist has picked one.
+ * A number pins an exact ARASAAC pictogram id once someone has checked it
+ * (look it up at https://arasaac.org/pictograms/search). null means "no
+ * ARASAAC symbol": the button keeps its emoji until a better picture exists.
  */
-export const SYMBOL_SEARCH: Record<string, string | number> = {
+export const SYMBOL_SEARCH: Record<string, string | number | null> = {
   i: 'I',
-  dont_want: "don't want",
   thank_you: 'thank you',
   f_people: 'people',
   f_food: 'food',
   f_feelings: 'feelings',
-  f_places: 'places',
   f_play: 'toys',
   home_board: 'home',
   ice_cream: 'ice cream',
@@ -261,8 +261,17 @@ export const SYMBOL_SEARCH: Record<string, string | number> = {
   dad: 'father',
   grandma: 'grandmother',
   grandpa: 'grandfather',
-  tablet: 'tablet',
   tv: 'television',
   colours: 'crayons',
   finished: 'finished',
+  // Pinned after reviewing the first automatic pick (15 Dec 2026):
+  dont_want: 6156, // "I don't want" (auto-pick was a New Year picture)
+  stop: 7196, // stop, core vocabulary (auto-pick was a bus stop)
+  park: 2859, // playground (auto-pick was "park the car")
+  cold: 35583, // feel cold (auto-pick was a cold drink)
+  bad: 5504, // bad, core vocabulary (auto-pick was a devil face)
+  tablet: 28099, // tablet, core vocabulary (auto-pick was a laptop)
+  f_places: 5963, // city (auto-pick was an abstract cross)
+  temple: null, // ARASAAC has no Hindu temple; auto-pick was a church
+  biryani: null, // no ARASAAC symbol
 };

@@ -40,6 +40,14 @@ Everything except the AI helpers works fully offline. No child data leaves the
 phone unless an adult has switched AI on and someone taps an AI button. See
 [docs/PRIVACY.md](docs/PRIVACY.md).
 
+## Screenshots
+
+| English | Same board in Arabic | Hindi grammar |
+|---|---|---|
+| ![](docs/screenshots/english-places.png) | ![](docs/screenshots/arabic-same-layout.png) | ![](docs/screenshots/hindi-grammar.png) |
+
+Symbols show as emoji until the ARASAAC symbols are fetched (see below).
+
 ## Project layout
 
 ```

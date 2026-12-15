@@ -35,6 +35,9 @@ interface AppState {
 
   editMode: boolean;
   setEditMode: (on: boolean) => void;
+  /** True between a correct PIN and closing settings / finishing editing. */
+  unlocked: boolean;
+  setUnlocked: (on: boolean) => void;
 
   updateSettings: (patch: Partial<Settings>) => Promise<void>;
   reload: () => Promise<void>;
@@ -48,7 +51,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [boardTrail, setBoardTrail] = useState<string[]>(['home']);
   const [message, setMessage] = useState<MessageToken[]>([]);
-  const [editMode, setEditMode] = useState(false);
+  const [editMode, setEditModeState] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
   const keyCounter = useRef(0);
 
   const reload = useCallback(async () => {
@@ -118,7 +122,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     },
     speakMessage,
     editMode,
-    setEditMode,
+    setEditMode: (on) => {
+      setEditModeState(on);
+      if (!on) setUnlocked(false);
+    },
+    unlocked,
+    setUnlocked,
     updateSettings,
     reload,
   };

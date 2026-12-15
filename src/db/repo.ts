@@ -215,3 +215,8 @@ function safeJson<T>(text: string, fallback: T): T {
     return fallback;
   }
 }
+
+/** Mirroring is one decision for the whole set of boards, so layouts stay consistent. */
+export async function setAllBoardsMirrored(db: SQLiteDatabase, mirrored: boolean) {
+  await db.runAsync('UPDATE boards SET mirrored = ?', mirrored ? 1 : 0);
+}

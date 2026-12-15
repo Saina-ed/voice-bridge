@@ -152,7 +152,7 @@ export default function EditButtonScreen() {
     const concept: Concept = {
       id,
       type,
-      emoji: emoji || '⬜',
+      emoji: emoji || '💬',
       symbol: photo ? null : (existing?.symbol ?? null),
       photo,
       tags: existing?.tags ?? [],

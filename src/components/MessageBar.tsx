@@ -1,5 +1,5 @@
-import React from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useRef } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { LANGUAGES } from '../i18n/languages';
 import type { MessageSegment } from '../grammar';
 import type { Strings } from '../i18n/strings';
@@ -32,6 +32,7 @@ interface Props {
  */
 export function MessageBar(p: Props) {
   const empty = p.segments.length === 0;
+  const scroller = useRef<ScrollViewInstance>(null);
   return (
     <View style={styles.wrap}>
       <View style={[styles.bar, p.rtl && styles.rowReverse]}>
@@ -42,7 +43,12 @@ export function MessageBar(p: Props) {
           accessibilityLabel={p.strings.speak}
         >
           <ScrollView
+            ref={scroller}
             horizontal
+            // Keep the newest word in view as the message grows.
+            onContentSizeChange={() => {
+              if (!p.rtl) scroller.current?.scrollToEnd({ animated: true });
+            }}
             contentContainerStyle={[styles.segments, p.rtl && styles.rowReverse]}
             showsHorizontalScrollIndicator={false}
           >

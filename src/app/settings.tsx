@@ -137,7 +137,7 @@ export default function SettingsScreen() {
 
         <Section title={strings.credits}>
           <Text style={styles.help}>{strings.creditsText}</Text>
-          <Text style={styles.help}>VoiceBridge v1 · free and non-commercial</Text>
+          <Text style={styles.help}>Mosaic Voice v1 · free and non-commercial</Text>
         </Section>
       </ScrollView>
     </SafeAreaView>

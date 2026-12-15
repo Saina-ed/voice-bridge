@@ -1,5 +1,5 @@
 /**
- * The languages VoiceBridge supports. Adding a language means adding an entry
+ * The languages Mosaic Voice supports. Adding a language means adding an entry
  * here, a grammar module in src/grammar, words in src/data/vocabulary.ts and
  * UI strings in src/i18n/strings.ts. No screen code changes.
  */

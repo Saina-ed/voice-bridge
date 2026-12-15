@@ -2,7 +2,7 @@ import type { LangCode } from '../i18n/languages';
 import type { Gender, WordEntry, WordType } from '../types';
 
 /**
- * Talks to the VoiceBridge AI backend (backend/ in this repo). The app never
+ * Talks to the Mosaic Voice AI backend (backend/ in this repo). The app never
  * holds an AI API key: the backend does. Every call here is made only after a
  * person taps an AI button, and every result is a suggestion that a person
  * must accept.
@@ -31,7 +31,7 @@ async function post<T>(path: string, body: unknown): Promise<T> {
   try {
     res = await fetch(`${AI_URL.replace(/\/$/, '')}${path}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-voicebridge-key': APP_KEY },
+      headers: { 'content-type': 'application/json', 'x-mosaicvoice-key': APP_KEY },
       body: JSON.stringify(body),
       signal: controller.signal,
     });

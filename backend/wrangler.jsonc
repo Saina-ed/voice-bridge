@@ -1,8 +1,8 @@
 {
-  // VoiceBridge AI backend. Deploy: npx wrangler deploy
+  // Mosaic Voice AI backend. Deploy: npx wrangler deploy
   // Secrets (never commit): npx wrangler secret put ANTHROPIC_API_KEY
   //                         npx wrangler secret put APP_KEY
-  "name": "voicebridge-ai",
+  "name": "mosaicvoice-ai",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],

@@ -1,7 +1,7 @@
 {
-  "name": "voicebridge-ai",
+  "name": "mosaicvoice-ai",
   "version": "1.0.0",
-  "description": "VoiceBridge AI backend (Cloudflare Worker). Holds the Anthropic API key.",
+  "description": "Mosaic Voice AI backend (Cloudflare Worker). Holds the Anthropic API key.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

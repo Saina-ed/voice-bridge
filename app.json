@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Mosaic Voice",
-    "slug": "mosaicvoice",
+    "slug": "mosaic-voice",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -40,6 +40,11 @@
       "expo-sqlite"
     ],
     "scheme": "mosaicvoice",
-    "owner": "Saina_A"
+    "owner": "Saina_A",
+    "extra": {
+      "eas": {
+        "projectId": "77c0465b-68d3-4cf2-9f0a-d52a87e32d28"
+      }
+    }
   }
 }

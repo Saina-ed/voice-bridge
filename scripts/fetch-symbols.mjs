@@ -21,7 +21,7 @@
  * manifest and pin better ids in SYMBOL_SEARCH (src/data/vocabulary.ts).
  * Needs Node 22.18+ (imports the TypeScript vocabulary file directly).
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -78,6 +78,12 @@ for (const concept of STARTER_CONCEPTS) {
   const key = concept.symbol;
   if (!key) continue;
   const file = join(outDir, `${key}.png`);
+  if (SYMBOL_SEARCH[concept.id] === null) {
+    // Explicitly no ARASAAC symbol: remove any earlier pick so the emoji shows.
+    if (existsSync(file)) rmSync(file);
+    delete manifest[key];
+    continue;
+  }
   const query = SYMBOL_SEARCH[concept.id] ?? concept.words.en?.text ?? concept.id;
   const pinned = typeof query === 'number';
   if (!force && existsSync(file) && (!pinned || manifest[key]?.arasaacId === query)) continue;

@@ -1,8 +1,14 @@
 name: Fetch ARASAAC symbols
 
-# Run by hand: Actions -> "Fetch ARASAAC symbols" -> Run workflow.
+# Runs by itself when the vocabulary changes on main, or by hand:
+# Actions -> "Fetch ARASAAC symbols" -> Run workflow.
 # Downloads the pictograms for the starter vocabulary and commits them.
 on:
+  push:
+    branches: [main]
+    paths:
+      - src/data/vocabulary.ts
+      - scripts/fetch-symbols.mjs
   workflow_dispatch:
     inputs:
       force:

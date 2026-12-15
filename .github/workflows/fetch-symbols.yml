@@ -1,0 +1,31 @@
+name: Fetch ARASAAC symbols
+
+# Run by hand: Actions -> "Fetch ARASAAC symbols" -> Run workflow.
+# Downloads the pictograms for the starter vocabulary and commits them.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Re-download every symbol'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-symbols.mjs ${{ inputs.force && '--force' || '' }}
+      - name: Commit symbols
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/symbols src/data/symbolImages.ts
+          git diff --cached --quiet || git commit -m "Update ARASAAC symbols"
+          git push

@@ -1,0 +1,448 @@
+{
+  "_licence": "Pictograms by Sergio Palao. Origin: ARASAAC (https://arasaac.org). Licence: CC BY-NC-SA 4.0. Owner: Government of Aragón (Spain).",
+  "i": {
+    "arasaacId": 2617,
+    "query": "I",
+    "url": "https://arasaac.org/pictograms/en/2617"
+  },
+  "you": {
+    "arasaacId": 2608,
+    "query": "you",
+    "url": "https://arasaac.org/pictograms/en/2608"
+  },
+  "want": {
+    "arasaacId": 5441,
+    "query": "want",
+    "url": "https://arasaac.org/pictograms/en/5441"
+  },
+  "dont_want": {
+    "arasaacId": 39109,
+    "query": "don't want",
+    "url": "https://arasaac.org/pictograms/en/39109"
+  },
+  "help": {
+    "arasaacId": 4570,
+    "query": "help",
+    "url": "https://arasaac.org/pictograms/en/4570"
+  },
+  "go": {
+    "arasaacId": 2432,
+    "query": "go",
+    "url": "https://arasaac.org/pictograms/en/2432"
+  },
+  "eat": {
+    "arasaacId": 2349,
+    "query": "eat",
+    "url": "https://arasaac.org/pictograms/en/2349"
+  },
+  "drink": {
+    "arasaacId": 2276,
+    "query": "drink",
+    "url": "https://arasaac.org/pictograms/en/2276"
+  },
+  "play": {
+    "arasaacId": 2439,
+    "query": "play",
+    "url": "https://arasaac.org/pictograms/en/2439"
+  },
+  "sleep": {
+    "arasaacId": 2369,
+    "query": "sleep",
+    "url": "https://arasaac.org/pictograms/en/2369"
+  },
+  "more": {
+    "arasaacId": 5508,
+    "query": "more",
+    "url": "https://arasaac.org/pictograms/en/5508"
+  },
+  "finished": {
+    "arasaacId": 28429,
+    "query": "finished",
+    "url": "https://arasaac.org/pictograms/en/28429"
+  },
+  "stop": {
+    "arasaacId": 2499,
+    "query": "stop",
+    "url": "https://arasaac.org/pictograms/en/2499"
+  },
+  "yes": {
+    "arasaacId": 5583,
+    "query": "yes",
+    "url": "https://arasaac.org/pictograms/en/5583"
+  },
+  "no": {
+    "arasaacId": 5525,
+    "query": "no",
+    "url": "https://arasaac.org/pictograms/en/5525"
+  },
+  "like": {
+    "arasaacId": 2418,
+    "query": "like",
+    "url": "https://arasaac.org/pictograms/en/2418"
+  },
+  "good": {
+    "arasaacId": 4581,
+    "query": "good",
+    "url": "https://arasaac.org/pictograms/en/4581"
+  },
+  "bad": {
+    "arasaacId": 4690,
+    "query": "bad",
+    "url": "https://arasaac.org/pictograms/en/4690"
+  },
+  "big": {
+    "arasaacId": 4658,
+    "query": "big",
+    "url": "https://arasaac.org/pictograms/en/4658"
+  },
+  "hurt": {
+    "arasaacId": 5484,
+    "query": "hurt",
+    "url": "https://arasaac.org/pictograms/en/5484"
+  },
+  "please": {
+    "arasaacId": 8194,
+    "query": "please",
+    "url": "https://arasaac.org/pictograms/en/8194"
+  },
+  "thank_you": {
+    "arasaacId": 8129,
+    "query": "thank you",
+    "url": "https://arasaac.org/pictograms/en/8129"
+  },
+  "what": {
+    "arasaacId": 22620,
+    "query": "what",
+    "url": "https://arasaac.org/pictograms/en/22620"
+  },
+  "where": {
+    "arasaacId": 7764,
+    "query": "where",
+    "url": "https://arasaac.org/pictograms/en/7764"
+  },
+  "toilet": {
+    "arasaacId": 2430,
+    "query": "toilet",
+    "url": "https://arasaac.org/pictograms/en/2430"
+  },
+  "f_people": {
+    "arasaacId": 7116,
+    "query": "people",
+    "url": "https://arasaac.org/pictograms/en/7116"
+  },
+  "f_food": {
+    "arasaacId": 4610,
+    "query": "food",
+    "url": "https://arasaac.org/pictograms/en/4610"
+  },
+  "f_feelings": {
+    "arasaacId": 11476,
+    "query": "feelings",
+    "url": "https://arasaac.org/pictograms/en/11476"
+  },
+  "f_places": {
+    "arasaacId": 9819,
+    "query": "places",
+    "url": "https://arasaac.org/pictograms/en/9819"
+  },
+  "f_play": {
+    "arasaacId": 9813,
+    "query": "toys",
+    "url": "https://arasaac.org/pictograms/en/9813"
+  },
+  "home_board": {
+    "arasaacId": 6964,
+    "query": "home",
+    "url": "https://arasaac.org/pictograms/en/6964"
+  },
+  "water": {
+    "arasaacId": 2248,
+    "query": "water",
+    "url": "https://arasaac.org/pictograms/en/2248"
+  },
+  "juice": {
+    "arasaacId": 11461,
+    "query": "juice",
+    "url": "https://arasaac.org/pictograms/en/11461"
+  },
+  "milk": {
+    "arasaacId": 2445,
+    "query": "milk",
+    "url": "https://arasaac.org/pictograms/en/2445"
+  },
+  "bread": {
+    "arasaacId": 2494,
+    "query": "bread",
+    "url": "https://arasaac.org/pictograms/en/2494"
+  },
+  "rice": {
+    "arasaacId": 6911,
+    "query": "rice",
+    "url": "https://arasaac.org/pictograms/en/6911"
+  },
+  "apple": {
+    "arasaacId": 2462,
+    "query": "apple",
+    "url": "https://arasaac.org/pictograms/en/2462"
+  },
+  "banana": {
+    "arasaacId": 2530,
+    "query": "banana",
+    "url": "https://arasaac.org/pictograms/en/2530"
+  },
+  "chicken": {
+    "arasaacId": 2404,
+    "query": "chicken",
+    "url": "https://arasaac.org/pictograms/en/2404"
+  },
+  "egg": {
+    "arasaacId": 2427,
+    "query": "egg",
+    "url": "https://arasaac.org/pictograms/en/2427"
+  },
+  "dates": {
+    "arasaacId": 11227,
+    "query": "dates",
+    "url": "https://arasaac.org/pictograms/en/11227"
+  },
+  "biscuit": {
+    "arasaacId": 8312,
+    "query": "biscuit",
+    "url": "https://arasaac.org/pictograms/en/8312"
+  },
+  "chocolate": {
+    "arasaacId": 2334,
+    "query": "chocolate",
+    "url": "https://arasaac.org/pictograms/en/2334"
+  },
+  "ice_cream": {
+    "arasaacId": 3348,
+    "query": "ice cream",
+    "url": "https://arasaac.org/pictograms/en/3348"
+  },
+  "snack": {
+    "arasaacId": 4694,
+    "query": "snack",
+    "url": "https://arasaac.org/pictograms/en/4694"
+  },
+  "mum": {
+    "arasaacId": 2458,
+    "query": "mother",
+    "url": "https://arasaac.org/pictograms/en/2458"
+  },
+  "dad": {
+    "arasaacId": 2497,
+    "query": "father",
+    "url": "https://arasaac.org/pictograms/en/2497"
+  },
+  "brother": {
+    "arasaacId": 2423,
+    "query": "brother",
+    "url": "https://arasaac.org/pictograms/en/2423"
+  },
+  "sister": {
+    "arasaacId": 2422,
+    "query": "sister",
+    "url": "https://arasaac.org/pictograms/en/2422"
+  },
+  "grandma": {
+    "arasaacId": 2243,
+    "query": "grandmother",
+    "url": "https://arasaac.org/pictograms/en/2243"
+  },
+  "grandpa": {
+    "arasaacId": 2244,
+    "query": "grandfather",
+    "url": "https://arasaac.org/pictograms/en/2244"
+  },
+  "teacher": {
+    "arasaacId": 2457,
+    "query": "teacher",
+    "url": "https://arasaac.org/pictograms/en/2457"
+  },
+  "friend": {
+    "arasaacId": 8486,
+    "query": "friend",
+    "url": "https://arasaac.org/pictograms/en/8486"
+  },
+  "doctor": {
+    "arasaacId": 2467,
+    "query": "doctor",
+    "url": "https://arasaac.org/pictograms/en/2467"
+  },
+  "baby": {
+    "arasaacId": 2275,
+    "query": "baby",
+    "url": "https://arasaac.org/pictograms/en/2275"
+  },
+  "happy": {
+    "arasaacId": 3245,
+    "query": "happy",
+    "url": "https://arasaac.org/pictograms/en/3245"
+  },
+  "sad": {
+    "arasaacId": 2606,
+    "query": "sad",
+    "url": "https://arasaac.org/pictograms/en/2606"
+  },
+  "angry": {
+    "arasaacId": 2374,
+    "query": "angry",
+    "url": "https://arasaac.org/pictograms/en/2374"
+  },
+  "scared": {
+    "arasaacId": 2261,
+    "query": "scared",
+    "url": "https://arasaac.org/pictograms/en/2261"
+  },
+  "tired": {
+    "arasaacId": 2314,
+    "query": "tired",
+    "url": "https://arasaac.org/pictograms/en/2314"
+  },
+  "sick": {
+    "arasaacId": 3308,
+    "query": "sick",
+    "url": "https://arasaac.org/pictograms/en/3308"
+  },
+  "hungry": {
+    "arasaacId": 4962,
+    "query": "hungry",
+    "url": "https://arasaac.org/pictograms/en/4962"
+  },
+  "thirsty": {
+    "arasaacId": 4963,
+    "query": "thirsty",
+    "url": "https://arasaac.org/pictograms/en/4963"
+  },
+  "cold": {
+    "arasaacId": 4652,
+    "query": "cold",
+    "url": "https://arasaac.org/pictograms/en/4652"
+  },
+  "hot": {
+    "arasaacId": 2300,
+    "query": "hot",
+    "url": "https://arasaac.org/pictograms/en/2300"
+  },
+  "excited": {
+    "arasaacId": 39090,
+    "query": "excited",
+    "url": "https://arasaac.org/pictograms/en/39090"
+  },
+  "calm": {
+    "arasaacId": 31310,
+    "query": "calm",
+    "url": "https://arasaac.org/pictograms/en/31310"
+  },
+  "home": {
+    "arasaacId": 6964,
+    "query": "home",
+    "url": "https://arasaac.org/pictograms/en/6964"
+  },
+  "school": {
+    "arasaacId": 3082,
+    "query": "school",
+    "url": "https://arasaac.org/pictograms/en/3082"
+  },
+  "park": {
+    "arasaacId": 5379,
+    "query": "park",
+    "url": "https://arasaac.org/pictograms/en/5379"
+  },
+  "mall": {
+    "arasaacId": 15551,
+    "query": "mall",
+    "url": "https://arasaac.org/pictograms/en/15551"
+  },
+  "car": {
+    "arasaacId": 2339,
+    "query": "car",
+    "url": "https://arasaac.org/pictograms/en/2339"
+  },
+  "beach": {
+    "arasaacId": 2826,
+    "query": "beach",
+    "url": "https://arasaac.org/pictograms/en/2826"
+  },
+  "outside": {
+    "arasaacId": 5475,
+    "query": "outside",
+    "url": "https://arasaac.org/pictograms/en/5475"
+  },
+  "mosque": {
+    "arasaacId": 24177,
+    "query": "mosque",
+    "url": "https://arasaac.org/pictograms/en/24177"
+  },
+  "temple": {
+    "arasaacId": 3118,
+    "query": "temple",
+    "url": "https://arasaac.org/pictograms/en/3118"
+  },
+  "church": {
+    "arasaacId": 3118,
+    "query": "church",
+    "url": "https://arasaac.org/pictograms/en/3118"
+  },
+  "hospital": {
+    "arasaacId": 3116,
+    "query": "hospital",
+    "url": "https://arasaac.org/pictograms/en/3116"
+  },
+  "bedroom": {
+    "arasaacId": 5988,
+    "query": "bedroom",
+    "url": "https://arasaac.org/pictograms/en/5988"
+  },
+  "ball": {
+    "arasaacId": 2269,
+    "query": "ball",
+    "url": "https://arasaac.org/pictograms/en/2269"
+  },
+  "tablet": {
+    "arasaacId": 9165,
+    "query": "tablet",
+    "url": "https://arasaac.org/pictograms/en/9165"
+  },
+  "tv": {
+    "arasaacId": 25498,
+    "query": "television",
+    "url": "https://arasaac.org/pictograms/en/25498"
+  },
+  "book": {
+    "arasaacId": 2450,
+    "query": "book",
+    "url": "https://arasaac.org/pictograms/en/2450"
+  },
+  "music": {
+    "arasaacId": 24795,
+    "query": "music",
+    "url": "https://arasaac.org/pictograms/en/24795"
+  },
+  "bubbles": {
+    "arasaacId": 6945,
+    "query": "bubbles",
+    "url": "https://arasaac.org/pictograms/en/6945"
+  },
+  "swing": {
+    "arasaacId": 4608,
+    "query": "swing",
+    "url": "https://arasaac.org/pictograms/en/4608"
+  },
+  "puzzle": {
+    "arasaacId": 2540,
+    "query": "puzzle",
+    "url": "https://arasaac.org/pictograms/en/2540"
+  },
+  "blocks": {
+    "arasaacId": 4921,
+    "query": "blocks",
+    "url": "https://arasaac.org/pictograms/en/4921"
+  },
+  "colours": {
+    "arasaacId": 4951,
+    "query": "crayons",
+    "url": "https://arasaac.org/pictograms/en/4951"
+  }
+}

@@ -79,7 +79,6 @@ export const SYMBOL_IMAGES: Record<string, number> = {
   "swing": require('../../assets/symbols/swing.png'),
   "tablet": require('../../assets/symbols/tablet.png'),
   "teacher": require('../../assets/symbols/teacher.png'),
-  "temple": require('../../assets/symbols/temple.png'),
   "thank_you": require('../../assets/symbols/thank_you.png'),
   "thirsty": require('../../assets/symbols/thirsty.png'),
   "tired": require('../../assets/symbols/tired.png'),

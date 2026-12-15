@@ -16,9 +16,9 @@
     "url": "https://arasaac.org/pictograms/en/5441"
   },
   "dont_want": {
-    "arasaacId": 39109,
-    "query": "don't want",
-    "url": "https://arasaac.org/pictograms/en/39109"
+    "arasaacId": 6156,
+    "query": 6156,
+    "url": "https://arasaac.org/pictograms/en/6156"
   },
   "help": {
     "arasaacId": 4570,
@@ -61,9 +61,9 @@
     "url": "https://arasaac.org/pictograms/en/28429"
   },
   "stop": {
-    "arasaacId": 2499,
-    "query": "stop",
-    "url": "https://arasaac.org/pictograms/en/2499"
+    "arasaacId": 7196,
+    "query": 7196,
+    "url": "https://arasaac.org/pictograms/en/7196"
   },
   "yes": {
     "arasaacId": 5583,
@@ -86,9 +86,9 @@
     "url": "https://arasaac.org/pictograms/en/4581"
   },
   "bad": {
-    "arasaacId": 4690,
-    "query": "bad",
-    "url": "https://arasaac.org/pictograms/en/4690"
+    "arasaacId": 5504,
+    "query": 5504,
+    "url": "https://arasaac.org/pictograms/en/5504"
   },
   "big": {
     "arasaacId": 4658,
@@ -141,9 +141,9 @@
     "url": "https://arasaac.org/pictograms/en/11476"
   },
   "f_places": {
-    "arasaacId": 9819,
-    "query": "places",
-    "url": "https://arasaac.org/pictograms/en/9819"
+    "arasaacId": 5963,
+    "query": 5963,
+    "url": "https://arasaac.org/pictograms/en/5963"
   },
   "f_play": {
     "arasaacId": 9813,
@@ -316,9 +316,9 @@
     "url": "https://arasaac.org/pictograms/en/4963"
   },
   "cold": {
-    "arasaacId": 4652,
-    "query": "cold",
-    "url": "https://arasaac.org/pictograms/en/4652"
+    "arasaacId": 35583,
+    "query": 35583,
+    "url": "https://arasaac.org/pictograms/en/35583"
   },
   "hot": {
     "arasaacId": 2300,
@@ -346,9 +346,9 @@
     "url": "https://arasaac.org/pictograms/en/3082"
   },
   "park": {
-    "arasaacId": 5379,
-    "query": "park",
-    "url": "https://arasaac.org/pictograms/en/5379"
+    "arasaacId": 2859,
+    "query": 2859,
+    "url": "https://arasaac.org/pictograms/en/2859"
   },
   "mall": {
     "arasaacId": 15551,
@@ -375,11 +375,6 @@
     "query": "mosque",
     "url": "https://arasaac.org/pictograms/en/24177"
   },
-  "temple": {
-    "arasaacId": 3118,
-    "query": "temple",
-    "url": "https://arasaac.org/pictograms/en/3118"
-  },
   "church": {
     "arasaacId": 3118,
     "query": "church",
@@ -401,9 +396,9 @@
     "url": "https://arasaac.org/pictograms/en/2269"
   },
   "tablet": {
-    "arasaacId": 9165,
-    "query": "tablet",
-    "url": "https://arasaac.org/pictograms/en/9165"
+    "arasaacId": 28099,
+    "query": 28099,
+    "url": "https://arasaac.org/pictograms/en/28099"
   },
   "tv": {
     "arasaacId": 25498,

@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# backend
+backend/node_modules/
+backend/.wrangler/
+backend/.dev.vars

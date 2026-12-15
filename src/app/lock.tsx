@@ -8,7 +8,7 @@ import { checkPin, hashPin, newSalt } from '../state/pin';
 
 const PIN_LENGTH = 4;
 const MAX_TRIES = 5;
-const LOCKOUT_MS = 30000;
+const LOCKOUT_SECONDS = 30;
 
 type Mode = 'enter' | 'set' | 'confirm';
 
@@ -25,16 +25,16 @@ export default function LockScreen() {
   const [firstPin, setFirstPin] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [tries, setTries] = useState(0);
-  const [lockedUntil, setLockedUntil] = useState(0);
-  const [now, setNow] = useState(Date.now());
+  const [lockLeft, setLockLeft] = useState(0);
 
+  // After too many wrong tries, count down before allowing more.
   useEffect(() => {
-    if (lockedUntil <= Date.now()) return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, [lockedUntil]);
+    if (lockLeft <= 0) return;
+    const t = setTimeout(() => setLockLeft((n) => n - 1), 1000);
+    return () => clearTimeout(t);
+  }, [lockLeft]);
 
-  const locked = lockedUntil > now;
+  const locked = lockLeft > 0;
 
   const finish = async (pin: string) => {
     if (mode === 'enter') {
@@ -47,8 +47,7 @@ export default function LockScreen() {
       setTries(n);
       setError(strings.wrongPin);
       if (n >= MAX_TRIES) {
-        setLockedUntil(Date.now() + LOCKOUT_MS);
-        setNow(Date.now());
+        setLockLeft(LOCKOUT_SECONDS);
         setTries(0);
       }
     } else if (mode === 'set') {
@@ -90,7 +89,7 @@ export default function LockScreen() {
         ))}
       </View>
       <Text style={styles.error}>
-        {locked ? `${strings.wrongPin} (${Math.ceil((lockedUntil - now) / 1000)}s)` : (error ?? ' ')}
+        {locked ? `${strings.wrongPin} (${lockLeft}s)` : (error ?? ' ')}
       </Text>
       <View style={styles.pad}>
         {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k, i) =>

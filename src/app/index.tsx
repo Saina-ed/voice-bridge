@@ -15,11 +15,17 @@ export default function TalkScreen() {
   const app = useApp();
   const { data, settings, strings, rtl } = app;
   const [hint, setHint] = useState(false);
-  const [suggestion, setSuggestion] = useState<SuggestionState>({ status: 'idle' });
+  // A suggestion belongs to the exact message it was made for; any change makes it stale.
+  const [suggestionFor, setSuggestionFor] = useState<{ sig: string; state: SuggestionState }>({
+    sig: '',
+    state: { status: 'idle' },
+  });
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Any change to the message makes an old suggestion stale.
-  useEffect(() => setSuggestion({ status: 'idle' }), [app.message]);
+  const messageSig = app.message.map((t) => t.key).join(',');
+  const suggestion: SuggestionState =
+    suggestionFor.sig === messageSig ? suggestionFor.state : { status: 'idle' };
+  const setSuggestion = (state: SuggestionState) => setSuggestionFor({ sig: messageSig, state });
   useEffect(() => () => {
     if (hintTimer.current) clearTimeout(hintTimer.current);
   }, []);

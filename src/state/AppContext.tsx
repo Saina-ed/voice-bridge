@@ -62,8 +62,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [db]);
 
   useEffect(() => {
-    reload();
-  }, [reload]);
+    let alive = true;
+    Promise.all([loadAppData(db), loadSettings(db)]).then(([d, s]) => {
+      if (!alive) return;
+      setData(d);
+      setSettings(s);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [db]);
 
   const updateSettings = useCallback(
     async (patch: Partial<Settings>) => {

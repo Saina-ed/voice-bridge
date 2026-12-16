@@ -10,6 +10,8 @@ export interface GrammarToken {
 export interface GrammarContext {
   speakerGender: Gender;
   listenerGender: Gender;
+  /** Grammar help off: show and speak the words exactly as tapped. */
+  plain?: boolean;
 }
 
 export interface GrammarModule {

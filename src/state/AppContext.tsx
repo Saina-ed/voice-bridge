@@ -82,8 +82,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const ctx = useMemo(
-    () => ({ speakerGender: settings.speakerGender, listenerGender: settings.listenerGender }),
-    [settings.speakerGender, settings.listenerGender],
+    () => ({
+      speakerGender: settings.speakerGender,
+      listenerGender: settings.listenerGender,
+      plain: !settings.grammarHelp,
+    }),
+    [settings.speakerGender, settings.listenerGender, settings.grammarHelp],
   );
 
   const segments = useMemo(

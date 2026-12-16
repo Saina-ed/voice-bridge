@@ -1,4 +1,5 @@
 import type { WordType } from '../types';
+import { Dimensions } from 'react-native';
 
 /** Fitzgerald-key style colours: people yellow, actions green, describing blue... */
 export const WORD_COLORS: Record<WordType, string> = {
@@ -24,9 +25,14 @@ export const COLORS = {
   editBanner: '#FFF4CC',
 };
 
+/** Tablets (iPad and large Android) get larger text; it is read from further away. */
+const { width, height } = Dimensions.get('window');
+export const IS_TABLET = Math.min(width, height) >= 600;
+const scale = IS_TABLET ? 1.3 : 1;
+
 export const FONT = {
-  button: 15,
-  bar: 22,
-  body: 16,
-  title: 20,
+  button: Math.round(15 * scale),
+  bar: Math.round(22 * scale),
+  body: Math.round(16 * scale),
+  title: Math.round(20 * scale),
 };

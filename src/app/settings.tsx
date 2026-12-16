@@ -91,6 +91,13 @@ export default function SettingsScreen() {
               onValueChange={(speakEachWord) => app.updateSettings({ speakEachWord })}
             />
           </Row>
+          <Row label={strings.grammarHelp}>
+            <Switch
+              value={settings.grammarHelp}
+              onValueChange={(grammarHelp) => app.updateSettings({ grammarHelp })}
+            />
+          </Row>
+          <Text style={styles.help}>{strings.grammarHelpNote}</Text>
           <Text style={styles.label}>
             {strings.speechRate}: {rate.toFixed(1)}
           </Text>
@@ -186,7 +193,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16 },
   h1: { fontSize: 26, fontWeight: '700', color: COLORS.ink },
   h2: { fontSize: FONT.title, fontWeight: '700', color: COLORS.ink, marginBottom: 8 },
-  body: { padding: 16, paddingTop: 0, gap: 16 },
+  body: { padding: 16, paddingTop: 0, gap: 16, width: '100%', maxWidth: 720, alignSelf: 'center' },
   section: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 14, gap: 8 },
   label: { fontSize: FONT.body, color: COLORS.ink },
   help: { fontSize: 14, color: COLORS.muted, lineHeight: 20 },

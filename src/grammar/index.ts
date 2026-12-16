@@ -31,7 +31,11 @@ export function renderMessage(
 
   const flush = () => {
     if (runLang && run.length > 0) {
-      segments.push({ lang: runLang, text: GRAMMAR[runLang].render(run, ctx) });
+      const lang: LangCode = runLang;
+      const text = ctx.plain
+        ? run.map((t) => plainLabel(t, lang, ctx)).join(' ')
+        : GRAMMAR[lang].render(run, ctx);
+      segments.push({ lang, text });
     }
     run = [];
     runLang = null;
@@ -59,6 +63,11 @@ export function renderMessage(
     else acc.push({ ...seg });
     return acc;
   }, []);
+}
+
+function plainLabel(t: GrammarToken, lang: LangCode, ctx: GrammarContext): string {
+  const concept = { id: t.conceptId, type: t.type, tags: t.tags, emoji: '', words: { [lang]: t.word } } as Concept;
+  return buttonLabel(concept, lang, ctx.speakerGender, ctx.listenerGender);
 }
 
 /** The label shown on a button, in the speaker's gender where the language marks it. */

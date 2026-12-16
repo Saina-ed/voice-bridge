@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { aiConfigured, smoothSentence } from '../ai/client';
 import { BoardGrid } from '../components/BoardGrid';
@@ -8,8 +8,12 @@ import { LanguageSwitch } from '../components/LanguageSwitch';
 import { MessageBar, type SuggestionState } from '../components/MessageBar';
 import { COLORS, FONT } from '../components/theme';
 import { buttonLabel } from '../grammar';
+import { LANGUAGES, type LangCode } from '../i18n/languages';
+import { failedLanguages, onVoiceProblem, openVoiceSettings } from '../speech/tts';
 import { useApp } from '../state/AppContext';
 import type { ButtonCell, Concept } from '../types';
+
+const HOLD_MS = 2000;
 
 export default function TalkScreen() {
   const app = useApp();
@@ -21,6 +25,9 @@ export default function TalkScreen() {
     state: { status: 'idle' },
   });
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [hold] = useState(() => new Animated.Value(0));
+  const [voiceProblems, setVoiceProblems] = useState<LangCode[]>(failedLanguages);
+  useEffect(() => onVoiceProblem(setVoiceProblems), []);
 
   const messageSig = app.message.map((t) => t.key).join(',');
   const suggestion: SuggestionState =
@@ -85,7 +92,17 @@ export default function TalkScreen() {
   const showHint = () => {
     setHint(true);
     if (hintTimer.current) clearTimeout(hintTimer.current);
-    hintTimer.current = setTimeout(() => setHint(false), 2500);
+    hintTimer.current = setTimeout(() => setHint(false), 5000);
+  };
+
+  // Fill a bar while the lock is held so adults can see that holding works.
+  const startHold = () => {
+    hold.setValue(0);
+    Animated.timing(hold, { toValue: 1, duration: HOLD_MS, easing: Easing.linear, useNativeDriver: false }).start();
+  };
+  const endHold = () => {
+    hold.stopAnimation();
+    hold.setValue(0);
   };
 
   const atHome = app.boardTrail.length <= 1;
@@ -95,6 +112,9 @@ export default function TalkScreen() {
       {app.editMode ? (
         <View style={styles.editBanner}>
           <Text style={styles.editText}>{strings.editHint}</Text>
+          <Pressable style={styles.settingsButton} onPress={() => router.push('/settings')}>
+            <Text style={styles.settingsText}>⚙️ {strings.settingsShort}</Text>
+          </Pressable>
           <Pressable style={styles.doneButton} onPress={() => app.setEditMode(false)}>
             <Text style={styles.doneText}>{strings.doneEditing}</Text>
           </Pressable>
@@ -114,19 +134,48 @@ export default function TalkScreen() {
           </Text>
         </View>
         <LanguageSwitch value={settings.language} onChange={(language) => app.updateSettings({ language })} />
-        <Pressable
-          onPress={showHint}
-          onLongPress={() => router.push('/lock')}
-          delayLongPress={2000}
-          style={styles.lock}
-          accessibilityRole="button"
-          accessibilityLabel={strings.settings}
-          accessibilityHint={strings.holdToOpen}
-        >
-          <Text style={styles.lockIcon}>🔒</Text>
-        </Pressable>
+        {app.editMode ? null : (
+          <Pressable
+            onPress={showHint}
+            onPressIn={startHold}
+            onPressOut={endHold}
+            onLongPress={() => {
+              endHold();
+              setHint(false);
+              router.push('/lock');
+            }}
+            delayLongPress={HOLD_MS}
+            style={styles.lock}
+            accessibilityRole="button"
+            accessibilityLabel={strings.parent}
+            accessibilityHint={strings.holdToOpen}
+          >
+            <Text style={styles.lockText}>🔒 {strings.parent}</Text>
+            <Animated.View
+              style={[
+                styles.holdBar,
+                { width: hold.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) },
+              ]}
+            />
+          </Pressable>
+        )}
       </View>
-      {hint ? <Text style={styles.hint}>{strings.holdToOpen}</Text> : null}
+      {hint ? (
+        <View style={styles.hintBox}>
+          <Text style={styles.hint}>👆 {strings.holdToOpen}</Text>
+        </View>
+      ) : null}
+      {voiceProblems.length > 0 ? (
+        <View style={styles.voiceBox}>
+          <Text style={styles.voiceText}>
+            🔇{' '}
+            {strings.voiceFailed.replace('{lang}', voiceProblems.map((l) => LANGUAGES[l].nativeName).join(', '))}
+          </Text>
+          <Pressable style={styles.settingsButton} onPress={openVoiceSettings}>
+            <Text style={styles.settingsText}>{strings.fixVoice}</Text>
+          </Pressable>
+        </View>
+      ) : null}
 
       <MessageBar
         segments={app.segments}
@@ -189,9 +238,45 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   navText: { fontSize: FONT.body, fontWeight: '600', color: COLORS.ink },
-  lock: { padding: 6 },
-  lockIcon: { fontSize: 22, opacity: 0.6 },
-  hint: { textAlign: 'center', color: COLORS.muted, marginBottom: 4 },
+  lock: {
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    overflow: 'hidden',
+  },
+  lockText: { fontSize: 15, fontWeight: '600', color: COLORS.muted },
+  holdBar: { position: 'absolute', left: 0, bottom: 0, height: 4, backgroundColor: COLORS.primary },
+  hintBox: {
+    backgroundColor: COLORS.editBanner,
+    marginHorizontal: 8,
+    marginBottom: 6,
+    borderRadius: 10,
+    padding: 10,
+  },
+  hint: { textAlign: 'center', color: COLORS.ink, fontSize: FONT.body, fontWeight: '600' },
+  voiceBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#FDECEA',
+    marginHorizontal: 8,
+    marginBottom: 6,
+    borderRadius: 10,
+    padding: 10,
+  },
+  voiceText: { flex: 1, color: COLORS.ink },
+  settingsButton: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  settingsText: { color: COLORS.ink, fontWeight: '600' },
   editBanner: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -8,7 +8,7 @@ import { COLORS, FONT } from '../components/theme';
 import { setAllBoardsMirrored } from '../db/repo';
 import { LANGUAGES, LANG_ORDER, type LangCode } from '../i18n/languages';
 import { STRINGS } from '../i18n/strings';
-import { loadVoices, speakText, type VoiceChoice } from '../speech/tts';
+import { loadVoices, openVoiceSettings, speakText, type VoiceChoice } from '../speech/tts';
 import { useApp } from '../state/AppContext';
 import type { Gender } from '../types';
 
@@ -33,7 +33,8 @@ export default function SettingsScreen() {
   const mirrored = data ? [...data.boards.values()].some((b) => b.mirrored) : false;
 
   const close = () => {
-    app.setUnlocked(false);
+    // Opened from edit mode: go back to editing. Otherwise lock again.
+    if (!app.editMode) app.setUnlocked(false);
     router.back();
   };
 
@@ -114,6 +115,7 @@ export default function SettingsScreen() {
               ) : null}
             </View>
           ))}
+          <Chip label={`⚙️ ${strings.fixVoice}`} onPress={openVoiceSettings} />
         </Section>
 
         <Section title={strings.layout}>

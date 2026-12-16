@@ -17,7 +17,7 @@ type Mode = 'enter' | 'set' | 'confirm';
  * change the board by accident. First use asks the adult to choose a PIN.
  */
 export default function LockScreen() {
-  const { settings, strings, updateSettings, setUnlocked } = useApp();
+  const { settings, strings, updateSettings, setUnlocked, setEditMode } = useApp();
   const params = useLocalSearchParams<{ change?: string }>();
   const changing = params.change === '1';
   const [mode, setMode] = useState<Mode>(!settings.pinHash || changing ? 'set' : 'enter');
@@ -40,7 +40,9 @@ export default function LockScreen() {
     if (mode === 'enter') {
       if (await checkPin(pin, settings.pinSalt, settings.pinHash)) {
         setUnlocked(true);
-        router.replace('/settings');
+        // Go straight to editing the board: that is what adults open this for most.
+        setEditMode(true);
+        router.back();
         return;
       }
       const n = tries + 1;
@@ -63,8 +65,8 @@ export default function LockScreen() {
         const salt = newSalt();
         await updateSettings({ pinSalt: salt, pinHash: await hashPin(pin, salt) });
         setUnlocked(true);
-        if (changing) router.back();
-        else router.replace('/settings');
+        if (!changing) setEditMode(true);
+        router.back();
         return;
       }
     }

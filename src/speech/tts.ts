@@ -1,4 +1,5 @@
 import * as Speech from 'expo-speech';
+import { Linking, Platform } from 'react-native';
 import { LANGUAGES, LANG_ORDER, type LangCode } from '../i18n/languages';
 import type { MessageSegment } from '../grammar';
 
@@ -6,12 +7,19 @@ import type { MessageSegment } from '../grammar';
  * Text-to-speech using the voices built into the phone, so speech works
  * offline. Each language uses its own voice; a mixed-language message is
  * spoken segment by segment.
+ *
+ * Android lists voices that are not downloaded yet, and speaking with one of
+ * them fails without a sound. So each language keeps an ordered list of
+ * candidate voices: if one fails, the next is tried, and finally the engine's
+ * own default for the language. The first one that works is remembered. If
+ * nothing works, the language is reported as missing so the app can tell the
+ * adult how to install the voice.
  */
 
 export interface VoiceChoice {
-  /** Voice identifier, or undefined to let the system pick by language tag. */
-  voice?: string;
-  /** BCP 47 tag passed to the engine. */
+  /** Voice identifiers to try in order (best first). */
+  candidates: string[];
+  /** Language passed to the engine. Android only accepts a bare code like "ar". */
   language: string;
   /** False when the device reported no voice for this language at all. */
   available: boolean;
@@ -19,6 +27,10 @@ export interface VoiceChoice {
 
 let voiceCache: Record<LangCode, VoiceChoice> | null = null;
 let speakGeneration = 0;
+/** Index into candidates that last worked; candidates.length means "engine default". */
+const working: Partial<Record<LangCode, number>> = {};
+const failed = new Set<LangCode>();
+const listeners = new Set<(failed: LangCode[]) => void>();
 
 const norm = (tag: string) => tag.replace('_', '-').toLowerCase();
 
@@ -29,6 +41,21 @@ function score(v: Speech.Voice): number {
   if (/network/i.test(v.identifier)) s -= 3;
   if (/local/i.test(v.identifier)) s += 1;
   return s;
+}
+
+/** Order every matching voice: by the language's preferred regions, then by quality. */
+export function pickCandidates(voices: Speech.Voice[], tags: string[]): string[] {
+  const out: string[] = [];
+  for (const tag of tags) {
+    const t = norm(tag);
+    voices
+      .filter((v) => norm(v.language) === t || norm(v.language).startsWith(`${t}-`))
+      .sort((a, b) => score(b) - score(a))
+      .forEach((v) => {
+        if (!out.includes(v.identifier)) out.push(v.identifier);
+      });
+  }
+  return out;
 }
 
 export async function loadVoices(): Promise<Record<LangCode, VoiceChoice>> {
@@ -42,19 +69,13 @@ export async function loadVoices(): Promise<Record<LangCode, VoiceChoice>> {
   const result = {} as Record<LangCode, VoiceChoice>;
   for (const code of LANG_ORDER) {
     const tags = LANGUAGES[code].ttsLanguages;
-    let choice: VoiceChoice | null = null;
-    for (const tag of tags) {
-      const matches = voices
-        .filter((v) => norm(v.language) === norm(tag) || norm(v.language).startsWith(`${norm(tag)}-`))
-        .sort((a, b) => score(b) - score(a));
-      if (matches.length > 0) {
-        choice = { voice: matches[0].identifier, language: matches[0].language, available: true };
-        break;
-      }
-    }
-    // If the list is empty (some Android engines report nothing until used),
-    // still try the first tag and let the engine decide.
-    result[code] = choice ?? { language: tags[0], available: voices.length === 0 };
+    const candidates = pickCandidates(voices, tags);
+    result[code] = {
+      candidates,
+      language: Platform.OS === 'android' ? code : tags[0],
+      // Some Android engines report nothing until used; then let the engine try.
+      available: candidates.length > 0 || voices.length === 0,
+    };
   }
   voiceCache = result;
   return result;
@@ -62,11 +83,80 @@ export async function loadVoices(): Promise<Record<LangCode, VoiceChoice>> {
 
 export function resetVoiceCache() {
   voiceCache = null;
+  for (const code of LANG_ORDER) delete working[code];
+  failed.clear();
+  notify();
+}
+
+/** Languages whose voice could not be played on this phone. */
+export function failedLanguages(): LangCode[] {
+  return [...failed];
+}
+
+export function onVoiceProblem(fn: (failed: LangCode[]) => void): () => void {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+function notify() {
+  const list = failedLanguages();
+  listeners.forEach((fn) => fn(list));
+}
+
+/** Opens the phone's text-to-speech settings, where voices can be downloaded. */
+export async function openVoiceSettings() {
+  if (Platform.OS === 'android') {
+    try {
+      await Linking.sendIntent('com.android.settings.TTS_SETTINGS');
+      return;
+    } catch {
+      // Fall through to the app's own settings page.
+    }
+  }
+  await Linking.openSettings();
 }
 
 export async function stopSpeaking() {
   speakGeneration += 1;
   await Speech.stop();
+}
+
+/** Speak one piece of text, walking down the voice candidates until one works. */
+function speakOne(
+  text: string,
+  lang: LangCode,
+  v: VoiceChoice,
+  rate: number,
+  generation: number,
+  done: () => void,
+) {
+  const start = working[lang] ?? 0;
+  const attempt = (i: number) => {
+    if (generation !== speakGeneration) return;
+    if (i > v.candidates.length) {
+      // Nothing worked, not even the engine default.
+      if (!failed.has(lang)) {
+        failed.add(lang);
+        notify();
+      }
+      done();
+      return;
+    }
+    const voice = i < v.candidates.length ? v.candidates[i] : undefined;
+    Speech.speak(text, {
+      language: v.language,
+      voice,
+      rate,
+      onStart: () => {
+        working[lang] = i;
+        if (failed.delete(lang)) notify();
+      },
+      onDone: done,
+      onStopped: () => undefined,
+      onError: () => attempt(i + 1),
+    });
+  };
+  attempt(start);
 }
 
 /** Speak segments one after another. A new call interrupts the previous one. */
@@ -80,15 +170,7 @@ export async function speakSegments(segments: MessageSegment[], rate: number): P
   const next = (i: number) => {
     if (i >= queue.length || generation !== speakGeneration) return;
     const seg = queue[i];
-    const v = voices[seg.lang];
-    Speech.speak(seg.text, {
-      language: v.language,
-      voice: v.voice,
-      rate,
-      onDone: () => next(i + 1),
-      onStopped: () => undefined,
-      onError: () => next(i + 1),
-    });
+    speakOne(seg.text, seg.lang, voices[seg.lang], rate, generation, () => next(i + 1));
   };
   next(0);
 }

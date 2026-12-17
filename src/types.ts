@@ -98,6 +98,8 @@ export interface Settings {
   listenerGender: Gender;
   speakEachWord: boolean;
   speechRate: number;
+  /** Fix word order and add small words (am, to, أن, है). Off = say exactly what was tapped. */
+  grammarHelp: boolean;
   aiEnabled: boolean;
   aiConsentAt: string | null;
   pinHash: string | null;

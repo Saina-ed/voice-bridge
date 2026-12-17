@@ -45,7 +45,9 @@ export function BoardGrid(props: Props) {
 
   const cellW = (size.width - GAP * (board.cols + 1)) / board.cols;
   const cellH = (size.height - GAP * (board.rows + 1)) / board.rows;
-  const picture = Math.max(16, Math.min(cellW * 0.62, cellH - 30));
+  // Bigger buttons (fewer per page) get bigger words too.
+  const labelSize = Math.min(34, Math.max(FONT.button, Math.min(cellW, cellH) * 0.12));
+  const picture = Math.max(16, Math.min(cellW * 0.62, cellH - labelSize * 2 - 8));
 
   const rows = [];
   for (let r = 0; r < board.rows; r++) {
@@ -65,6 +67,7 @@ export function BoardGrid(props: Props) {
           width={cellW}
           height={cellH}
           picture={picture}
+          labelSize={labelSize}
           lang={lang}
           editMode={editMode}
         />,
@@ -93,6 +96,7 @@ function Cell(
     width: number;
     height: number;
     picture: number;
+    labelSize: number;
   },
 ) {
   const { cell, concept, width, height, editMode } = p;
@@ -134,7 +138,7 @@ function Cell(
     >
       <SymbolView concept={concept} size={p.picture} />
       <Text
-        style={[styles.label, missing && styles.missing]}
+        style={[styles.label, { fontSize: p.labelSize }, missing && styles.missing]}
         numberOfLines={2}
         adjustsFontSizeToFit
         minimumFontScale={0.6}

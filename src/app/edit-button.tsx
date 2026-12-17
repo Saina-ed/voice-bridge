@@ -17,11 +17,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AIError, aiConfigured, fillTranslations, suggestFromPhoto } from '../ai/client';
 import { SymbolView } from '../components/SymbolView';
 import { COLORS, FONT, WORD_COLORS } from '../components/theme';
-import { placeButton, removeButton, saveConcept, setButtonHidden } from '../db/repo';
+import { createBoard, placeButton, removeButton, saveConcept, setButtonHidden, setButtonLink } from '../db/repo';
+import { buttonLabel } from '../grammar';
 import { LANGUAGES, LANG_ORDER, type LangCode } from '../i18n/languages';
 import { deletePhoto, photoForAI, pickPhoto, type PhotoSource } from '../media/photos';
 import { useApp } from '../state/AppContext';
 import type { Concept, WordEntry, WordSource, WordType } from '../types';
+
+const NEW_PAGE = '__new_page__';
+const NEW_PAGE_ROWS = 4;
+const NEW_PAGE_COLS = 5;
 
 const EDITABLE_TYPES: WordType[] = ['pronoun', 'verb', 'adjective', 'noun', 'social', 'misc'];
 
@@ -55,6 +60,8 @@ export default function EditButtonScreen() {
   const [aiFilled, setAiFilled] = useState<Set<LangCode>>(new Set());
   const [busy, setBusy] = useState<null | 'photo' | 'translate' | 'save'>(null);
   const [message, setMessage] = useState<string | null>(null);
+  /** Page this button opens: a board id, NEW_PAGE, or null to say the word. */
+  const [linkTo, setLinkTo] = useState<string | null>(cell?.linksTo ?? null);
 
   const preview: Concept = useMemo(
     () => ({ id: existing?.id ?? 'new', type, emoji, symbol: photo ? null : existing?.symbol, photo, words }),
@@ -65,6 +72,17 @@ export default function EditButtonScreen() {
   if (!data) return null;
 
   const aiReady = settings.aiEnabled && aiConfigured;
+
+  // Every other page, by its title in the current language.
+  const pages = [...data.boards.values()]
+    .filter((b) => b.id !== boardId)
+    .map((b) => {
+      const t = data.concepts.get(b.titleConceptId);
+      return {
+        id: b.id,
+        title: t ? buttonLabel(t, settings.language, settings.speakerGender, settings.listenerGender) || b.id : b.id,
+      };
+    });
 
   const setWord = (lang: LangCode, patch: Partial<WordEntry>) => {
     setWords((w) => ({ ...w, [lang]: { ...w[lang], ...patch } }));
@@ -160,10 +178,19 @@ export default function EditButtonScreen() {
       sources,
     };
     await saveConcept(db, concept, !existing);
-    if (!cell) await placeButton(db, boardId, row, col, id);
+    let target = linkTo;
+    if (target === NEW_PAGE) {
+      // The new page takes this button's picture and words as its title.
+      target = `page_${randomUUID()}`;
+      await createBoard(db, target, id, NEW_PAGE_ROWS, NEW_PAGE_COLS);
+    }
+    if (!cell) await placeButton(db, boardId, row, col, id, target);
+    else if (target !== cell.linksTo) await setButtonLink(db, cell.id, target);
     if (existing?.photo && existing.photo !== photo) deletePhoto(existing.photo);
     await app.reload();
     router.back();
+    // Go straight into a page that was just made, so it can be filled in.
+    if (linkTo === NEW_PAGE && target) app.openBoard(target);
   };
 
   const onToggleHidden = async () => {
@@ -258,11 +285,29 @@ export default function EditButtonScreen() {
             </>
           ) : null}
 
+          <Text style={styles.h2}>{strings.whenTapped}</Text>
+          <View style={styles.inline}>
+            <Chip label={`🔊 ${strings.sayWord}`} active={linkTo === null} onPress={() => setLinkTo(null)} />
+            <Chip
+              label={`📂 ${strings.openPage}`}
+              active={linkTo !== null}
+              onPress={() => setLinkTo(linkTo ?? pages[0]?.id ?? NEW_PAGE)}
+            />
+          </View>
+          {linkTo !== null ? (
+            <View style={styles.inline}>
+              {pages.map((p) => (
+                <Chip key={p.id} label={p.title} active={linkTo === p.id} onPress={() => setLinkTo(p.id)} />
+              ))}
+              <Chip label={`➕ ${strings.newPage}`} active={linkTo === NEW_PAGE} onPress={() => setLinkTo(NEW_PAGE)} />
+            </View>
+          ) : null}
+
           {cell ? (
             <View style={styles.dangerZone}>
               <Chip label={cell.hidden ? strings.show : strings.hide} onPress={onToggleHidden} />
               <Text style={styles.help}>{strings.hiddenNote}</Text>
-              {!cell.linksTo ? <Chip label={strings.remove} onPress={onRemove} danger /> : null}
+              <Chip label={strings.remove} onPress={onRemove} danger />
             </View>
           ) : null}
         </ScrollView>
@@ -301,7 +346,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16 },
   h1: { fontSize: FONT.title, fontWeight: '700', color: COLORS.ink },
   h2: { fontSize: FONT.title - 2, fontWeight: '700', color: COLORS.ink, marginTop: 12 },
-  body: { padding: 16, paddingTop: 0, gap: 8 },
+  body: { padding: 16, paddingTop: 0, gap: 8, width: '100%', maxWidth: 720, alignSelf: 'center' },
   link: { color: COLORS.primary, fontSize: FONT.body, fontWeight: '600' },
   primary: { backgroundColor: COLORS.primary, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10 },
   primaryText: { color: COLORS.primaryInk, fontWeight: '700' },

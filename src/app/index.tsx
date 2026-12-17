@@ -112,12 +112,22 @@ export default function TalkScreen() {
       {app.editMode ? (
         <View style={styles.editBanner}>
           <Text style={styles.editText}>{strings.editHint}</Text>
-          <Pressable style={styles.settingsButton} onPress={() => router.push('/settings')}>
-            <Text style={styles.settingsText}>⚙️ {strings.settingsShort}</Text>
-          </Pressable>
-          <Pressable style={styles.doneButton} onPress={() => app.setEditMode(false)}>
-            <Text style={styles.doneText}>{strings.doneEditing}</Text>
-          </Pressable>
+          <View style={styles.editActions}>
+            <Pressable
+              style={styles.settingsButton}
+              onPress={() => router.push({ pathname: '/page-size', params: { board: board.id } })}
+            >
+              <Text style={styles.settingsText}>
+                ▦ {strings.pageSize} ({board.rows * board.cols})
+              </Text>
+            </Pressable>
+            <Pressable style={styles.settingsButton} onPress={() => router.push('/settings')}>
+              <Text style={styles.settingsText}>⚙️ {strings.settingsShort}</Text>
+            </Pressable>
+            <Pressable style={styles.doneButton} onPress={() => app.setEditMode(false)}>
+              <Text style={styles.doneText}>{strings.doneEditing}</Text>
+            </Pressable>
+          </View>
         </View>
       ) : null}
 
@@ -247,7 +257,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     overflow: 'hidden',
   },
-  lockText: { fontSize: 15, fontWeight: '600', color: COLORS.muted },
+  lockText: { fontSize: FONT.body - 1, fontWeight: '600', color: COLORS.muted },
   holdBar: { position: 'absolute', left: 0, bottom: 0, height: 4, backgroundColor: COLORS.primary },
   hintBox: {
     backgroundColor: COLORS.editBanner,
@@ -278,14 +288,13 @@ const styles = StyleSheet.create({
   },
   settingsText: { color: COLORS.ink, fontWeight: '600' },
   editBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
     backgroundColor: COLORS.editBanner,
     paddingHorizontal: 12,
     paddingVertical: 8,
     gap: 8,
   },
-  editText: { flex: 1, color: COLORS.ink },
+  editText: { color: COLORS.ink },
+  editActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8 },
   doneButton: { backgroundColor: COLORS.primary, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 },
   doneText: { color: COLORS.primaryInk, fontWeight: '700' },
 });

@@ -90,3 +90,20 @@ describe('starter vocabulary', () => {
     }
   });
 });
+
+describe('Grammar help off', () => {
+  const plain = (lang: LangCode, ids: string[]) =>
+    renderMessage(
+      ids.map((id, i) => ({ key: String(i), conceptId: id, lang })),
+      concepts,
+      { speakerGender: 'f', listenerGender: 'm', plain: true },
+    )
+      .map((s) => s.text)
+      .join(' | ');
+
+  it('keeps the words exactly as tapped, in tap order', () => {
+    expect(plain('en', ['i', 'want', 'go', 'park'])).toBe('I want go park');
+    expect(plain('hi', ['i', 'want', 'water'])).not.toBe('मुझे पानी चाहिए');
+    expect(plain('ar', ['i', 'want', 'play'])).toBe('أنا أريد ألعب');
+  });
+});

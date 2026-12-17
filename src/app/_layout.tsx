@@ -28,6 +28,7 @@ export default function RootLayout() {
               <Stack.Screen name="lock" options={{ presentation: 'modal' }} />
               <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
               <Stack.Screen name="edit-button" options={{ presentation: 'modal' }} />
+              <Stack.Screen name="page-size" options={{ presentation: 'modal' }} />
             </Stack>
           </AppProvider>
         </SQLiteProvider>

@@ -17,6 +17,7 @@ export const DEFAULT_SETTINGS: Settings = {
   listenerGender: 'm',
   speakEachWord: true,
   speechRate: 0.9,
+  grammarHelp: true,
   aiEnabled: false,
   aiConsentAt: null,
   pinHash: null,
@@ -206,6 +207,39 @@ export async function removeButton(db: SQLiteDatabase, buttonId: string) {
 
 export async function setBoardMirrored(db: SQLiteDatabase, boardId: string, mirrored: boolean) {
   await db.runAsync('UPDATE boards SET mirrored = ? WHERE id = ?', mirrored ? 1 : 0, boardId);
+}
+
+/** Create a new, empty page. Mirroring follows the other pages so layouts stay consistent. */
+export async function createBoard(
+  db: SQLiteDatabase,
+  id: string,
+  titleConceptId: string,
+  rows: number,
+  cols: number,
+) {
+  const mirror = await db.getFirstAsync<{ m: number }>('SELECT MAX(mirrored) AS m FROM boards');
+  await db.runAsync(
+    'INSERT INTO boards (id, title_concept_id, rows, cols, mirrored) VALUES (?, ?, ?, ?, ?)',
+    id,
+    titleConceptId,
+    rows,
+    cols,
+    mirror?.m ?? 0,
+  );
+}
+
+/** Make a button open a page (or stop opening one), keeping everything else about it. */
+export async function setButtonLink(db: SQLiteDatabase, buttonId: string, linksTo: string | null) {
+  await db.runAsync('UPDATE buttons SET links_to = ? WHERE id = ?', linksTo, buttonId);
+}
+
+/**
+ * Change how many buttons a page shows. Buttons keep their row and column, so
+ * nothing moves: making a page smaller only hides buttons past the new edge,
+ * and they come back if it is made bigger again.
+ */
+export async function setBoardSize(db: SQLiteDatabase, boardId: string, rows: number, cols: number) {
+  await db.runAsync('UPDATE boards SET rows = ?, cols = ? WHERE id = ?', rows, cols, boardId);
 }
 
 function safeJson<T>(text: string, fallback: T): T {

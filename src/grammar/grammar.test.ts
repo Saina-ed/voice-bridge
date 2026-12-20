@@ -107,3 +107,11 @@ describe('Grammar help off', () => {
     expect(plain('ar', ['i', 'want', 'play'])).toBe('أنا أريد ألعب');
   });
 });
+
+describe('English object pronoun', () => {
+  it('turns "I" after an action word into "me"', () => {
+    expect(say('en', ['you', 'want', 'i'])).toBe('You want me');
+    expect(say('en', ['you', 'help', 'i'])).toBe('You help me');
+    expect(say('en', ['i', 'want', 'you'])).toBe('I want you');
+  });
+});

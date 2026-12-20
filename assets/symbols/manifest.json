@@ -439,5 +439,100 @@
     "arasaacId": 4951,
     "query": "crayons",
     "url": "https://arasaac.org/pictograms/en/4951"
+  },
+  "f_clothes": {
+    "arasaacId": 3402,
+    "query": "clothes",
+    "url": "https://arasaac.org/pictograms/en/3402"
+  },
+  "f_weather": {
+    "arasaacId": 7223,
+    "query": "weather",
+    "url": "https://arasaac.org/pictograms/en/7223"
+  },
+  "wear": {
+    "arasaacId": 6627,
+    "query": "wear",
+    "url": "https://arasaac.org/pictograms/en/6627"
+  },
+  "shirt": {
+    "arasaacId": 2309,
+    "query": "T-shirt",
+    "url": "https://arasaac.org/pictograms/en/2309"
+  },
+  "trousers": {
+    "arasaacId": 2565,
+    "query": "trousers",
+    "url": "https://arasaac.org/pictograms/en/2565"
+  },
+  "dress": {
+    "arasaacId": 2613,
+    "query": "dress",
+    "url": "https://arasaac.org/pictograms/en/2613"
+  },
+  "shorts": {
+    "arasaacId": 10142,
+    "query": "shorts",
+    "url": "https://arasaac.org/pictograms/en/10142"
+  },
+  "shoes": {
+    "arasaacId": 2622,
+    "query": "shoes",
+    "url": "https://arasaac.org/pictograms/en/2622"
+  },
+  "socks": {
+    "arasaacId": 2298,
+    "query": "socks",
+    "url": "https://arasaac.org/pictograms/en/2298"
+  },
+  "jacket": {
+    "arasaacId": 2319,
+    "query": "jacket",
+    "url": "https://arasaac.org/pictograms/en/2319"
+  },
+  "hat": {
+    "arasaacId": 2572,
+    "query": "hat",
+    "url": "https://arasaac.org/pictograms/en/2572"
+  },
+  "pyjamas": {
+    "arasaacId": 2522,
+    "query": "pyjamas",
+    "url": "https://arasaac.org/pictograms/en/2522"
+  },
+  "swimsuit": {
+    "arasaacId": 2270,
+    "query": "swimsuit",
+    "url": "https://arasaac.org/pictograms/en/2270"
+  },
+  "sunglasses": {
+    "arasaacId": 3330,
+    "query": "sunglasses",
+    "url": "https://arasaac.org/pictograms/en/3330"
+  },
+  "umbrella": {
+    "arasaacId": 2500,
+    "query": "umbrella",
+    "url": "https://arasaac.org/pictograms/en/2500"
+  },
+  "sunny": {
+    "arasaacId": 2796,
+    "query": "sunny",
+    "url": "https://arasaac.org/pictograms/en/2796"
+  },
+  "rainy": {
+    "arasaacId": 2936,
+    "query": "rainy",
+    "url": "https://arasaac.org/pictograms/en/2936"
+  },
+  "windy": {
+    "arasaacId": 2779,
+    "query": "windy",
+    "url": "https://arasaac.org/pictograms/en/2779"
+  },
+  "cloudy": {
+    "arasaacId": 2882,
+    "query": "cloudy",
+    "url": "https://arasaac.org/pictograms/en/2882"
   }
 }

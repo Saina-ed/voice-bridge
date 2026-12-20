@@ -53,6 +53,24 @@ const MIGRATIONS: ((db: SQLiteDatabase) => Promise<void>)[] = [
     `);
     await seedStarterContent(db);
   },
+  // v2: clothes and weather pages that link to each other, plus "wear".
+  // Only the new words are added, so buttons a family removed stay removed.
+  async (db) => {
+    const newConcepts = new Set(V2_CONCEPTS);
+    await seedStarterContent(db, {
+      concepts: newConcepts,
+      boards: new Set(['clothes', 'weather']),
+    });
+    // Home gains a 6th column for the new buttons; nothing already there moves.
+    await db.runAsync("UPDATE boards SET cols = 6 WHERE id = 'home' AND cols < 6");
+  },
+];
+
+/** Concepts added in schema v2. */
+const V2_CONCEPTS = [
+  'f_clothes', 'f_weather', 'wear', 'shirt', 'trousers', 'dress', 'shorts', 'shoes', 'socks',
+  'jacket', 'hat', 'pyjamas', 'swimsuit', 'sunglasses', 'umbrella',
+  'sunny', 'rainy', 'windy', 'cloudy', 'dusty',
 ];
 
 export async function migrateDatabase(db: SQLiteDatabase): Promise<void> {
@@ -69,10 +87,20 @@ export async function migrateDatabase(db: SQLiteDatabase): Promise<void> {
   }
 }
 
-async function seedStarterContent(db: SQLiteDatabase): Promise<void> {
+/**
+ * Insert starter words, pages and buttons. With `only`, insert just those
+ * concepts, just those whole pages, and on other pages just the buttons for
+ * those concepts (used by later migrations). Existing rows are never changed.
+ */
+async function seedStarterContent(
+  db: SQLiteDatabase,
+  only?: { concepts: Set<string>; boards: Set<string> },
+): Promise<void> {
+  const mirror = await db.getFirstAsync<{ m: number | null }>('SELECT MAX(mirrored) AS m FROM boards');
   for (const c of STARTER_CONCEPTS) {
+    if (only && !only.concepts.has(c.id)) continue;
     await db.runAsync(
-      'INSERT INTO concepts (id, word_type, emoji, symbol, tags, is_custom) VALUES (?, ?, ?, ?, ?, 0)',
+      'INSERT OR IGNORE INTO concepts (id, word_type, emoji, symbol, tags, is_custom) VALUES (?, ?, ?, ?, ?, 0)',
       c.id,
       c.type,
       c.emoji,
@@ -81,7 +109,7 @@ async function seedStarterContent(db: SQLiteDatabase): Promise<void> {
     );
     for (const [lang, entry] of Object.entries(c.words)) {
       await db.runAsync(
-        'INSERT INTO words (concept_id, lang, entry, source) VALUES (?, ?, ?, ?)',
+        'INSERT OR IGNORE INTO words (concept_id, lang, entry, source) VALUES (?, ?, ?, ?)',
         c.id,
         lang,
         JSON.stringify(entry),
@@ -90,12 +118,14 @@ async function seedStarterContent(db: SQLiteDatabase): Promise<void> {
     }
   }
   for (const b of STARTER_BOARDS) {
+    if (only && !only.boards.has(b.id)) continue;
     await db.runAsync(
-      'INSERT INTO boards (id, title_concept_id, rows, cols, mirrored) VALUES (?, ?, ?, ?, 0)',
+      'INSERT OR IGNORE INTO boards (id, title_concept_id, rows, cols, mirrored) VALUES (?, ?, ?, ?, ?)',
       b.id,
       b.titleConceptId,
       b.rows,
       b.cols,
+      mirror?.m ?? 0,
     );
   }
   for (const b of STARTER_BOARDS) {
@@ -103,8 +133,9 @@ async function seedStarterContent(db: SQLiteDatabase): Promise<void> {
       for (let col = 0; col < b.cols; col++) {
         const conceptId = b.cells[r]?.[col];
         if (!conceptId) continue;
+        if (only && !only.boards.has(b.id) && !only.concepts.has(conceptId)) continue;
         await db.runAsync(
-          'INSERT INTO buttons (id, board_id, row, col, concept_id, links_to, hidden) VALUES (?, ?, ?, ?, ?, ?, 0)',
+          'INSERT OR IGNORE INTO buttons (id, board_id, row, col, concept_id, links_to, hidden) VALUES (?, ?, ?, ?, ?, ?, 0)',
           `${b.id}:${r}:${col}`,
           b.id,
           r,

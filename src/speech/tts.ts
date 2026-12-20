@@ -26,6 +26,10 @@ export interface VoiceChoice {
 }
 
 let voiceCache: Record<LangCode, VoiceChoice> | null = null;
+/** How many voices the phone reported in total (-1 until asked, -2 if asking failed). */
+let totalVoices = -1;
+/** What happened the last time each language was spoken, for the voice check in Settings. */
+const lastResult: Partial<Record<LangCode, string>> = {};
 let speakGeneration = 0;
 /** Index into candidates that last worked; candidates.length means "engine default". */
 const working: Partial<Record<LangCode, number>> = {};
@@ -63,8 +67,10 @@ export async function loadVoices(): Promise<Record<LangCode, VoiceChoice>> {
   let voices: Speech.Voice[] = [];
   try {
     voices = await Speech.getAvailableVoicesAsync();
+    totalVoices = voices.length;
   } catch {
     voices = [];
+    totalVoices = -2;
   }
   const result = {} as Record<LangCode, VoiceChoice>;
   for (const code of LANG_ORDER) {
@@ -86,6 +92,18 @@ export function resetVoiceCache() {
   for (const code of LANG_ORDER) delete working[code];
   failed.clear();
   notify();
+}
+
+/** One line per language describing what the phone offers and what last happened. */
+export async function voiceReport(): Promise<Record<LangCode, string>> {
+  const voices = await loadVoices();
+  const out = {} as Record<LangCode, string>;
+  for (const code of LANG_ORDER) {
+    const found =
+      totalVoices === -2 ? 'could not list voices' : `${voices[code].candidates.length} of ${totalVoices} voices match`;
+    out[code] = `${found}; ${lastResult[code] ?? 'not tested yet'}`;
+  }
+  return out;
 }
 
 /** Languages whose voice could not be played on this phone. */
@@ -135,6 +153,7 @@ function speakOne(
     if (generation !== speakGeneration) return;
     if (i > v.candidates.length) {
       // Nothing worked, not even the engine default.
+      lastResult[lang] = `failed after trying ${v.candidates.length + 1}`;
       if (!failed.has(lang)) {
         failed.add(lang);
         notify();
@@ -149,6 +168,7 @@ function speakOne(
       rate,
       onStart: () => {
         working[lang] = i;
+        lastResult[lang] = `spoke with ${voice ?? 'phone default'}`;
         if (failed.delete(lang)) notify();
       },
       onDone: done,

@@ -8,7 +8,8 @@ import { COLORS, FONT } from '../components/theme';
 import { setAllBoardsMirrored } from '../db/repo';
 import { LANGUAGES, LANG_ORDER, type LangCode } from '../i18n/languages';
 import { STRINGS } from '../i18n/strings';
-import { loadVoices, openVoiceSettings, speakText, type VoiceChoice } from '../speech/tts';
+import { loadVoices, openVoiceSettings, speakText, voiceReport, type VoiceChoice } from '../speech/tts';
+import { BUILD_LABEL } from '../version';
 import { useApp } from '../state/AppContext';
 import type { Gender } from '../types';
 
@@ -24,8 +25,10 @@ export default function SettingsScreen() {
   const { settings, strings, data } = app;
   const [voices, setVoices] = useState<Record<LangCode, VoiceChoice> | null>(null);
 
+  const [report, setReport] = useState<Record<LangCode, string> | null>(null);
   useEffect(() => {
     loadVoices().then(setVoices);
+    voiceReport().then(setReport);
   }, []);
 
   if (!app.unlocked) return <Redirect href="/lock" />;
@@ -115,8 +118,13 @@ export default function SettingsScreen() {
             <View key={code} style={styles.voiceRow}>
               <Chip
                 label={`🔊 ${strings.testVoice}: ${LANGUAGES[code].nativeName}`}
-                onPress={() => speakText(SAMPLE[code], code, settings.speechRate)}
+                onPress={() => {
+                  speakText(SAMPLE[code], code, settings.speechRate);
+                  // Refresh the voice check once the attempt has had time to finish.
+                  setTimeout(() => voiceReport().then(setReport), 4000);
+                }}
               />
+              {report ? <Text style={styles.help}>🔎 {report[code]}</Text> : null}
               {voices && !voices[code].available ? (
                 <Text style={styles.warning}>{STRINGS[code].voiceMissing}</Text>
               ) : null}
@@ -147,6 +155,7 @@ export default function SettingsScreen() {
         <Section title={strings.credits}>
           <Text style={styles.help}>{strings.creditsText}</Text>
           <Text style={styles.help}>Mosaic Voice v1 · free and non-commercial</Text>
+          <Text style={styles.help}>Build: {BUILD_LABEL}</Text>
         </Section>
       </ScrollView>
     </SafeAreaView>

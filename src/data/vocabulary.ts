@@ -75,6 +75,8 @@ export const STARTER_CONCEPTS: Concept[] = [
   c('f_places', 'folder', '📍', 'places', 'الأماكن', 'जगहें'),
   c('f_play', 'folder', '🎲', 'toys', 'الألعاب', 'खिलौने'),
   c('home_board', 'folder', '🏠', 'home', 'الرئيسية', 'मुख्य'),
+  c('f_clothes', 'folder', '👕', 'clothes', 'الملابس', 'कपड़े'),
+  c('f_weather', 'folder', '🌦️', 'weather', 'الطقس', 'मौसम'),
 
   // ---- Food and drink ----
   c('water', 'noun', '💧', 'water', 'ماء', 'पानी'),
@@ -144,6 +146,28 @@ export const STARTER_CONCEPTS: Concept[] = [
   c('puzzle', 'noun', '🧩', 'puzzle', 'بازل', 'पज़ल'),
   c('blocks', 'noun', '🧱', 'blocks', 'المكعبات', 'ब्लॉक्स'),
   c('colours', 'noun', '🖍️', 'colours', 'الألوان', 'रंग'),
+
+  // ---- Clothes ----
+  c('wear', 'verb', '👚', 'wear', { text: 'ألبس', you: 'تلبس', youF: 'تلبسين' }, { text: 'पहनना', dative: true }),
+  c('shirt', 'noun', '👕', 'T-shirt', 'تيشيرت', 'टी-शर्ट'),
+  c('trousers', 'noun', '👖', 'trousers', 'بنطلون', 'पैंट'),
+  c('dress', 'noun', '👗', 'dress', 'فستان', 'फ़्रॉक'),
+  c('shorts', 'noun', '🩳', 'shorts', 'شورت', 'निक्कर'),
+  c('shoes', 'noun', '👟', 'shoes', 'حذاء', 'जूते'),
+  c('socks', 'noun', '🧦', 'socks', 'جوارب', 'मोज़े'),
+  c('jacket', 'noun', '🧥', 'jacket', 'جاكيت', 'जैकेट'),
+  c('hat', 'noun', '🧢', 'hat', 'قبعة', 'टोपी'),
+  c('pyjamas', 'noun', '🛌', 'pyjamas', 'بيجامة', 'पजामा'),
+  c('swimsuit', 'noun', '🩱', 'swimsuit', 'ملابس السباحة', 'स्विमसूट'),
+  c('sunglasses', 'noun', '🕶️', 'sunglasses', 'نظارة شمسية', 'धूप का चश्मा'),
+  c('umbrella', 'noun', '☂️', 'umbrella', 'مظلة', 'छाता'),
+
+  // ---- Weather ----
+  c('sunny', 'adjective', '☀️', 'sunny', 'مشمس', 'धूप'),
+  c('rainy', 'adjective', '🌧️', 'rainy', 'ممطر', 'बारिश'),
+  c('windy', 'adjective', '💨', 'windy', 'عاصف', 'तेज़ हवा'),
+  c('cloudy', 'adjective', '☁️', 'cloudy', 'غائم', 'बादल'),
+  c('dusty', 'adjective', '🌫️', 'dusty', 'غبار', 'धूल'),
 ];
 
 export interface StarterBoard {
@@ -162,6 +186,8 @@ export const FOLDER_LINKS: Record<string, string> = {
   f_feelings: 'feelings',
   f_places: 'places',
   f_play: 'play',
+  f_clothes: 'clothes',
+  f_weather: 'weather',
 };
 
 export const STARTER_BOARDS: StarterBoard[] = [
@@ -169,14 +195,40 @@ export const STARTER_BOARDS: StarterBoard[] = [
     id: 'home',
     titleConceptId: 'home_board',
     rows: 6,
+    cols: 6,
+    // The 6th column was added later; existing buttons never move.
+    cells: [
+      ['i', 'you', 'want', 'dont_want', 'help', null],
+      ['go', 'eat', 'drink', 'play', 'sleep', 'wear'],
+      ['more', 'finished', 'stop', 'yes', 'no', null],
+      ['like', 'good', 'bad', 'big', 'hurt', null],
+      ['f_people', 'f_food', 'f_feelings', 'f_places', 'f_play', 'f_clothes'],
+      ['please', 'thank_you', 'what', 'where', 'toilet', 'f_weather'],
+    ],
+  },
+  {
+    // Clothes and weather link to each other, to help choose what to wear.
+    id: 'clothes',
+    titleConceptId: 'f_clothes',
+    rows: 4,
     cols: 5,
     cells: [
-      ['i', 'you', 'want', 'dont_want', 'help'],
-      ['go', 'eat', 'drink', 'play', 'sleep'],
-      ['more', 'finished', 'stop', 'yes', 'no'],
-      ['like', 'good', 'bad', 'big', 'hurt'],
-      ['f_people', 'f_food', 'f_feelings', 'f_places', 'f_play'],
-      ['please', 'thank_you', 'what', 'where', 'toilet'],
+      ['wear', 'shirt', 'trousers', 'dress', 'shorts'],
+      ['shoes', 'socks', 'jacket', 'hat', 'pyjamas'],
+      ['swimsuit', 'sunglasses', 'umbrella', null, null],
+      ['f_weather', 'hot', 'cold', null, null],
+    ],
+  },
+  {
+    id: 'weather',
+    titleConceptId: 'f_weather',
+    rows: 4,
+    cols: 5,
+    cells: [
+      ['sunny', 'rainy', 'windy', 'cloudy', 'dusty'],
+      ['hot', 'cold', null, null, null],
+      [null, null, null, null, null],
+      ['f_clothes', 'wear', 'jacket', 'umbrella', 'sunglasses'],
     ],
   },
   {
@@ -256,6 +308,9 @@ export const SYMBOL_SEARCH: Record<string, string | number | null> = {
   f_feelings: 'feelings',
   f_play: 'toys',
   home_board: 'home',
+  f_clothes: 'clothes',
+  f_weather: 'weather',
+  shirt: 'T-shirt',
   ice_cream: 'ice cream',
   mum: 'mother',
   dad: 'father',
